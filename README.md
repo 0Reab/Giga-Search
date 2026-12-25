@@ -37,10 +37,5 @@ Additionaly this keeps things local and easy to toggle ON/OFF if need be, and th
 
 ## Updates
 
-Script is currently hardcoded with the following search engines:
-- Google
-- Duckduckgo
-- Brave
-
-Following updates will include customization of search engines base URLs.
-But it's up to the user to adjust the `command chain -> select previous tab`, since that is outside the scope of this extension.
+Better UI/UX coming soon, basic customization for search engine base URLs is working.
+Keep in mind that it will always be up to the user to update the number of `select previous tab` browser commands, since that is outside the scope of this extension.
