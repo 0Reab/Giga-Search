@@ -1,37 +1,16 @@
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (
-    message.target !== "offscreen" ||
-    message.type !== "READ_CLIPBOARD"
-  ) {
-    return;
-  }
+(async () => {
+    try {
+        const text = await navigator.clipboard.readText();
 
-  try {
-    const textarea = document.createElement("textarea");
+        if (text.trim()) {
+        var query = encodeURIComponent(text.trim());
 
-    textarea.style.position = "fixed";
-    textarea.style.left = "-9999px";
-
-    document.body.appendChild(textarea);
-
-    textarea.focus();
-
-    const success = document.execCommand("paste");
-    const text = textarea.value;
-
-    textarea.remove();
-
-    sendResponse({
-      success,
-      text
-    });
-
-  } catch (error) {
-    sendResponse({
-      success: false,
-      error: error.message
-    });
-  }
-
-  return true;
-});
+        chrome.tabs.create({url: "https://www.google.com/search?udm=14&q=" + query});
+        chrome.tabs.create({url: "https://duckduckgo.com/?kp=-1&q=" + query});
+        chrome.tabs.create({url: "https://search.brave.com/search?q=" + query});
+        }
+    } catch (error) {
+        console.error("Clipboard error:", error);
+    }
+    window.close();
+})();

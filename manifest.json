@@ -5,12 +5,8 @@
   "version": "1.0.0",
   "permissions": [
     "commands",
-    "offscreen",
     "clipboardRead"
   ],
-  "background": {
-    "service_worker": "scripts/sw_init.js"
-  },
   "commands": {
     "read-clipboard": {
       "suggested_key": {
