@@ -16,14 +16,31 @@ URL example: `chrome-extension://<EXTENSION_ID>/scripts/clipboard.html`
 4. Click on `Load unpacked` button that appears after enabling developer mode.
 5. Select the directory containing the extension files (the same directory as the `manifest.json` file).
 6. Take a note of the extensions `id string`.
-7. Setup the browser command chain with a keybind (see picture below).
+7. Setup the browser `command chain`, with a keybind ideally (see picture below).
 
 <img src="assets/images/example_command_chain.png" alt="Extension Logo" style="vertical-align: middle; margin-left: 10px;">
+
+## How to use
+
+After you've installed the extension and set up the command chain:
+- `Copy` text for the search query.
+- Hit the `keybind` you've set up.
+- Profit.
 
 ## Note
 
 This is the only method that I managed to get working for reading the clipboard which requires trusted context.
 
-Which JS bookmarklets, non TLS links or file:/// URIs were not, ergo rendering the clipboard JS API unusable.
+Which JS bookmarklets, non `TLS` links, `file:///` URIs were not, ergo rendering the clipboard JS API unusable.
 
 Additionaly this keeps things local and easy to toggle ON/OFF if need be, and there is no active listeners or service-workers, just plain ol'e JS.
+
+## Updates
+
+Script is currently hardcoded with the following search engines:
+- Google
+- Brave
+- Yandex
+
+Following updates will include customization of search engines base URLs.
+But it's up to the user to adjust the `command chain -> select previous tab`, since that is outside the scope of this extension.
