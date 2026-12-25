@@ -39,8 +39,8 @@ Additionaly this keeps things local and easy to toggle ON/OFF if need be, and th
 
 Script is currently hardcoded with the following search engines:
 - Google
+- Duckduckgo
 - Brave
-- Yandex
 
 Following updates will include customization of search engines base URLs.
 But it's up to the user to adjust the `command chain -> select previous tab`, since that is outside the scope of this extension.
